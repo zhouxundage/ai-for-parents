@@ -60,6 +60,7 @@ p{margin:12px 0}
 .tag{display:inline-block;font-size:13px;font-weight:700;border-radius:99px;padding:2px 10px;margin-bottom:8px}
 .tag.no{background:var(--red2);color:#8c1d1d}
 .tag.yes{background:var(--green2);color:#0b5a2b}
+.tag.b{background:var(--blue2);color:#12407f}
 
 /* 五句话公式 */
 .recipe{display:grid;grid-template-columns:1fr;gap:10px;margin:16px 0}
@@ -110,7 +111,7 @@ footer{margin-top:36px;padding:26px 0 50px;border-top:1px solid var(--line);
     <p class="lede">不用记英文，不用下载新软件，不用懂电脑。<br>只要会打字，就能用。</p>
     <div class="headline">
       <b>一句话：</b>AI 就像一个特别会说话的助手 ——
-      <b>你问它，它答你</b>；你把话说清楚，它答得就好；再进一步，它还能替你动手办事。
+      <b>你问它，它答你</b>；你把话说清楚，它答得就好；再进一步，它还能替你做出东西 —— 网页、图片、视频。
     </div>
   </div>
 </header>
@@ -118,7 +119,7 @@ footer{margin-top:36px;padding:26px 0 50px;border-top:1px solid var(--line);
 <nav class="toolbar"><div class="wrap">
   <a href="#one">① 它会说话</a>
   <a href="#two">② 把话说清楚</a>
-  <a href="#three">③ 它能动手</a>
+  <a href="#three">③ 做东西</a>
   <a href="#rules">三条规矩</a>
   <a href="#try">现在就试</a>
 </div></nav>
@@ -210,40 +211,62 @@ footer{margin-top:36px;padding:26px 0 50px;border-top:1px solid var(--line);
 
 <!-- ============ 3 ============ -->
 <section id="three">
-  <h2 class="g"><span class="num">3</span>让它真的动手</h2>
+  <h2 class="g"><span class="num">3</span>让它动手做东西</h2>
   <p class="sub">专业叫法：智能体（Agent）</p>
 
   <div class="card">
     <p style="margin-top:0">前面说的 AI，只会<b>说话</b>：你问，它答。</p>
     <p>「智能体」多了两样东西：<b>一双手</b>（能真的去操作），<b>一双眼睛</b>（做完看一眼对不对）。</p>
-    <p style="margin-bottom:0">所以它不止告诉你怎么做，还会<b>真的去做</b>。</p>
+    <p style="margin-bottom:0">所以它不止告诉你怎么做，还会<b>把东西做出来</b>。</p>
   </div>
 
-  <p><b>对比一下：</b></p>
+  <p><b>它能给你做这四样东西（爸妈都用得上）：</b></p>
   <div class="vs">
     <div class="card">
-      <span class="tag no">只会说话</span>
-      <p style="margin:0">「您想订去北京的机票？可以这样操作：打开 App，选择出发地……」</p>
-      <p style="margin:8px 0 0" class="small">→ 说了半天，机票还没订。</p>
+      <span class="tag b">网站</span>
+      <p style="margin:0"><b>做一个「我们家的菜谱」网页</b></p>
+      <p class="small" style="margin:6px 0 0">把 5 道招牌菜写进去，发给儿女，点开就能看。</p>
     </div>
-    <div class="card g" style="border-left:6px solid var(--green);background:var(--green2)">
-      <span class="tag yes">会动手</span>
-      <p style="margin:0">「好的，我查到 3 个航班：8:10、11:30、15:45。您要哪个？」</p>
-      <p style="margin:8px 0 0" class="small">→ 你选一个，它就<b>帮你订好了</b>。</p>
+    <div class="card">
+      <span class="tag b">图片</span>
+      <p style="margin:0"><b>做一张贺卡 / 年画</b></p>
+      <p class="small" style="margin:6px 0 0">过年、过生日，说一句话就出一张，还能写上你的名字。</p>
+    </div>
+    <div class="card">
+      <span class="tag b">视频</span>
+      <p style="margin:0"><b>把孙子的照片做成小视频</b></p>
+      <p class="small" style="margin:6px 0 0">十几张照片 + 一段音乐 = 30 秒纪念视频。</p>
+    </div>
+    <div class="card">
+      <span class="tag b">文章</span>
+      <p style="margin:0"><b>把您的故事写下来</b></p>
+      <p class="small" style="margin:6px 0 0">「把我在工厂的 30 年写成 5000 字，给孙子看。」</p>
     </div>
   </div>
 
-  <div class="card warm">
-    <p style="margin-top:0"><b>它还能做这些：</b></p>
-    <p style="margin:0">· 把手机里 3000 张照片按时间整理好<br>
-    · 帮你去网上查信息、比较价格<br>
-    · 帮你填一张表、写一封邮件<br>
-    · 盯着一个网页，有变化就告诉你</p>
-  </div>
+  <h3 style="font-size:21px;margin:26px 0 4px">例子：做一个菜谱网页</h3>
+  <p class="small" style="margin-bottom:6px">照着说（或把下面这句复制过去）：</p>
+  <div class="quote">「帮我做一个网页，标题叫「我们家的家常菜谱」。里面放 5 道菜：红烧肉、番茄炒蛋、清蒸鱼、炒青菜、蛋炒饭。每道菜写：需要的材料、三步做法。字要大一点，方便手机上看。」</div>
+  <p class="small">→ 它给你一个网页，打开就能看，还能发给家里人。</p>
+
+  <h3 style="font-size:21px;margin:26px 0 4px">例子：做一张贺卡图片</h3>
+  <div class="quote">「帮我画一张过年贺卡：大红背景，一条金鱼，写上「新年快乐」四个字。」</div>
+  <p class="small">→ 几秒钟就给一张图。</p>
+
+  <h3 style="font-size:21px;margin:26px 0 4px">例子：把照片做成视频</h3>
+  <div class="quote">「把这几张照片做成 30 秒的小视频，加一段轻快的音乐，标题写「宝宝的 2026」。」</div>
+  <p class="small">→ 它排版、加音乐、导出。</p>
 
   <div class="card hi">
-    <p style="margin:0"><b>但请记住：</b>它做事之前会<b>先问你</b>（比如「确定要订这张票吗？」）。
-    这是给你的保险 —— 大事、花钱的事，<b>一定要你自己点「同意」</b>。</p>
+    <p style="margin-top:0"><b>不满意？接着说就行：</b></p>
+    <p style="margin-bottom:0">「字再大一点」「换一张」「颜色暖一点」「再加一道菜」……<br>
+    一步步改，直到你满意 —— <b>这就是它最像人的地方</b>。</p>
+  </div>
+
+  <div class="card bad">
+    <p style="margin-top:0"><b>两件要留神的事：</b></p>
+    <p style="margin:0">· 做网页 / 视频要等一两分钟，别急着关；</p>
+    <p style="margin:8px 0 0">· 传照片前先想想：这张能不能给外人看？<b>身份证、银行卡、密码 — 绝对不要传。</b></p>
   </div>
 </section>
 
@@ -279,6 +302,11 @@ footer{margin-top:36px;padding:26px 0 50px;border-top:1px solid var(--line);
     <b>练习三 · 让它解释</b>
     <span>看到不懂的就问：</span>
     <div class="quote">「这句话是什么意思？用大白话讲，再举个例子。」</div>
+  </div>
+
+  <div class="do">
+    <b>练习四 · 让它做个网页</b>
+    <span>把上面「菜谱网页」那句复制过去，看它给你做出什么。</span>
   </div>
 
   <div class="card hi">
