@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>教爸妈用 AI —— 三分钟，三件事</title>
+<style>
+:root{
+  --blue:#1f6feb; --blue2:#e8f1fe;
+  --orange:#e07a00; --orange2:#fff4e5;
+  --green:#127a3a; --green2:#eaf7ef;
+  --red:#c62828; --red2:#fdecec;
+  --ink:#1a1f2b; --mute:#5b6472; --line:#e4e6ea;
+  --bg:#fbfaf7;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font:19px/1.85 system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;
+  -webkit-text-size-adjust:100%}
+.wrap{max-width:720px;margin:auto;padding:0 22px}
+
+/* 封面 */
+header{background:#fff;border-bottom:1px solid var(--line);padding:44px 0 36px}
+.kicker{font-size:13.5px;letter-spacing:.08em;color:var(--orange);font-weight:700}
+h1{font-size:34px;line-height:1.35;margin:10px 0 12px;font-weight:800;letter-spacing:-.01em}
+.lede{font-size:18px;color:var(--mute);line-height:1.8;margin:0}
+.headline{margin-top:22px;background:var(--blue2);border-left:6px solid var(--blue);
+  border-radius:10px;padding:14px 18px;font-size:19px;line-height:1.8}
+.headline b{color:#12407f}
+
+section{padding:36px 0 8px}
+h2{font-size:27px;line-height:1.4;margin:0 0 6px;font-weight:800}
+h2 .num{display:inline-block;background:var(--blue);color:#fff;border-radius:8px;
+  font-size:16px;width:30px;height:30px;line-height:30px;text-align:center;margin-right:8px;vertical-align:3px}
+h2.o .num{background:var(--orange)}
+h2.g .num{background:var(--green)}
+.sub{color:var(--mute);font-size:16.5px;margin:0 0 18px}
+
+p{margin:12px 0}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin:16px 0}
+.card h3{margin:0 0 6px;font-size:19px}
+.card p:last-child{margin-bottom:0}
+.card.hi{border-left:6px solid var(--blue);background:var(--blue2)}
+.card.warm{border-left:6px solid var(--orange);background:var(--orange2)}
+.card.good{border-left:6px solid var(--green);background:var(--green2)}
+.card.bad{border-left:6px solid var(--red);background:var(--red2)}
+
+/* 对话气泡 */
+.talk{margin:14px 0}
+.bubble{border-radius:16px;padding:12px 16px;margin:9px 0;max-width:92%;font-size:18.5px;line-height:1.75}
+.bubble.you{background:#eaf1fb;border:1px solid #cfe0f6;border-bottom-left-radius:4px;margin-left:auto}
+.bubble.ai{background:#fff;border:1px solid var(--line);border-bottom-right-radius:4px}
+.bubble .who{display:block;font-size:12.5px;color:var(--mute);margin-bottom:2px;letter-spacing:.04em}
+
+/* 对比 */
+.vs{display:grid;grid-template-columns:1fr;gap:14px;margin:16px 0}
+@media(min-width:680px){.vs{grid-template-columns:1fr 1fr}}
+.vs .card{margin:0}
+.tag{display:inline-block;font-size:13px;font-weight:700;border-radius:99px;padding:2px 10px;margin-bottom:8px}
+.tag.no{background:var(--red2);color:#8c1d1d}
+.tag.yes{background:var(--green2);color:#0b5a2b}
+
+/* 五句话公式 */
+.recipe{display:grid;grid-template-columns:1fr;gap:10px;margin:16px 0}
+@media(min-width:680px){.recipe{grid-template-columns:1fr 1fr}}
+.rc{background:#fff;border:1px solid var(--line);border-radius:12px;padding:13px 16px}
+.rc b{display:block;color:var(--blue);font-size:16.5px;margin-bottom:2px}
+.rc span{color:var(--mute);font-size:15.5px}
+
+/* 三条规矩 */
+.rules{counter-reset:r;margin:16px 0}
+.rule{display:flex;gap:14px;background:#fff;border:1px solid var(--line);border-radius:12px;
+  padding:14px 16px;margin:10px 0}
+.rule b{flex:none;width:30px;height:30px;border-radius:50%;background:var(--orange);color:#fff;
+  text-align:center;line-height:30px;font-size:15px}
+.rule div{font-size:18px}
+
+/* 练习 */
+.do{background:#fff;border:1px dashed #c7cede;border-radius:14px;padding:16px 18px;margin:12px 0}
+.do b{display:block;font-size:18.5px;margin-bottom:4px}
+.do span{color:var(--mute);font-size:17px}
+.quote{background:#f2f5fa;border-radius:10px;padding:10px 14px;margin:8px 0;font-size:18px}
+
+footer{margin-top:36px;padding:26px 0 50px;border-top:1px solid var(--line);
+  color:var(--mute);font-size:15px;line-height:1.9}
+
+.toolbar{position:sticky;top:0;z-index:10;background:rgba(251,250,247,.94);
+  backdrop-filter:blur(6px);border-bottom:1px solid var(--line);padding:8px 0}
+.toolbar .wrap{display:flex;gap:8px;flex-wrap:wrap}
+.toolbar a{font-size:14.5px;text-decoration:none;color:var(--blue);border:1px solid #d6e2f5;
+  background:#fff;border-radius:99px;padding:5px 12px}
+.toolbar a:hover{background:var(--blue2)}
+
+.small{font-size:15.5px;color:var(--mute)}
+@media(max-width:480px){
+  body{font-size:18px}
+  h1{font-size:29px}
+  h2{font-size:23px}
+  .bubble{font-size:17.5px}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <div class="kicker">给完全不懂 AI 的人 · 一页纸</div>
+    <h1>教爸妈用 AI<br>三分钟，三件事</h1>
+    <p class="lede">不用记英文，不用下载新软件，不用懂电脑。<br>只要会打字，就能用。</p>
+    <div class="headline">
+      <b>一句话：</b>AI 就像一个特别会说话的助手 ——
+      <b>你问它，它答你</b>；你把话说清楚，它答得就好；再进一步，它还能替你动手办事。
+    </div>
+  </div>
+</header>
+
+<nav class="toolbar"><div class="wrap">
+  <a href="#one">① 它会说话</a>
+  <a href="#two">② 把话说清楚</a>
+  <a href="#three">③ 它能动手</a>
+  <a href="#rules">三条规矩</a>
+  <a href="#try">现在就试</a>
+</div></nav>
+
+<main class="wrap">
+
+<!-- ============ 1 ============ -->
+<section id="one">
+  <h2><span class="num">1</span>AI 是什么？</h2>
+  <p class="sub">专业叫法：大语言模型（Large Language Model，简称 LLM）</p>
+
+  <div class="card warm">
+    <p style="margin-top:0"><b>打个比方：</b>它像一个读了一辈子书的实习生。</p>
+    <p>你问它「红烧肉怎么做」，它立刻给你讲清楚步骤。<br>
+    你问它「这句话怎么翻译成英文」，它马上就翻。</p>
+    <p style="margin-bottom:0">它不累、不烦、不收钱，半夜三点也在。</p>
+  </div>
+
+  <p><b>但它有两个毛病，一定要知道：</b></p>
+  <div class="vs">
+    <div class="card bad">
+      <span class="tag no">毛病 1</span>
+      <p style="margin:0"><b>它不知道你今天家里有什么。</b><br>
+      你没告诉它的事，它只能靠猜。</p>
+    </div>
+    <div class="card bad">
+      <span class="tag no">毛病 2</span>
+      <p style="margin:0"><b>它说错了也很有把握。</b><br>
+      遇到没把握的事，它会编一个听起来很像真的答案。</p>
+    </div>
+  </div>
+
+  <div class="card hi">
+    <p style="margin:0"><b>所以你只要记住一句：</b>它说的话，<b>重要的事要自己再核对一下</b>。</p>
+  </div>
+
+  <p><b>你可以让它帮你做什么？</b>（举几个例子）</p>
+  <div class="recipe">
+    <div class="rc"><b>写东西</b><span>「帮我写一条给孙子的生日祝福」</span></div>
+    <div class="rc"><b>查知识</b><span>「血压 150 算高吗？要注意什么？」</span></div>
+    <div class="rc"><b>出主意</b><span>「冰箱里有白菜、鸡蛋、豆腐，能做什么？」</span></div>
+    <div class="rc"><b>翻译</b><span>「这句英文是什么意思？」</span></div>
+  </div>
+
+  <div class="talk">
+    <div class="bubble you"><span class="who">你</span>红烧肉怎么做？</div>
+    <div class="bubble ai"><span class="who">AI</span>先焯水去血沫，再炒糖色，加生抽老抽料酒，小火炖 40 分钟，最后收汁。要不要我一步步说详细点？</div>
+  </div>
+</section>
+
+<!-- ============ 2 ============ -->
+<section id="two">
+  <h2 class="o"><span class="num">2</span>把话说清楚</h2>
+  <p class="sub">专业叫法：提示词（Prompt）</p>
+
+  <p>同一个 AI，<b>问得不一样，答得差很多</b>。<br>就像去医院看病：你不说哪里不舒服，医生也没法开药。</p>
+
+  <div class="vs">
+    <div class="card bad">
+      <span class="tag no">这样问</span>
+      <p style="margin:0"><b>「今晚吃什么？」</b></p>
+      <p style="margin:8px 0 0" class="small">→ 它给你一堆菜，可你冰箱里不是没这个就是没那个。</p>
+    </div>
+    <div class="card good">
+      <span class="tag yes">这样问</span>
+      <p style="margin:0"><b>「我冰箱里有白菜、鸡蛋、豆腐。想做两个菜一个汤，半小时能做完，少放盐（我有高血压）。」</b></p>
+      <p style="margin:8px 0 0" class="small">→ 它直接给你两菜一汤，还是你能做的那几样。</p>
+    </div>
+  </div>
+
+  <h3 style="font-size:21px;margin:26px 0 4px">一个好的问法，就五句话</h3>
+  <p class="sub" style="margin-bottom:10px">不用背，照着填就行。</p>
+  <div class="recipe">
+    <div class="rc"><b>① 你是谁</b><span>「我是退休老师，70 岁」</span></div>
+    <div class="rc"><b>② 做什么</b><span>「帮我写一段生日祝福」</span></div>
+    <div class="rc"><b>③ 什么情况</b><span>「给 8 岁的孙子，他在学钢琴」</span></div>
+    <div class="rc"><b>④ 别做什么</b><span>「不要太长，别说大道理」</span></div>
+    <div class="rc" style="grid-column:1/-1"><b>⑤ 要什么结果</b><span>「三句话以内，口语一点，能直接发微信」</span></div>
+  </div>
+
+  <p style="margin-top:20px">合起来就是这么一句：</p>
+  <div class="quote">「我是退休老师，70 岁。帮我写一段给 8 岁孙子的生日祝福，他在学钢琴。不要太长，别说大道理。三句话以内，口语一点，能直接发微信。」</div>
+
+  <div class="card hi">
+    <p style="margin:0"><b>秘诀就一条：</b>把 AI 当成新来的同事 ——
+    你<b>说得多具体</b>，它就做得有多好。</p>
+  </div>
+</section>
+
+<!-- ============ 3 ============ -->
+<section id="three">
+  <h2 class="g"><span class="num">3</span>让它真的动手</h2>
+  <p class="sub">专业叫法：智能体（Agent）</p>
+
+  <div class="card">
+    <p style="margin-top:0">前面说的 AI，只会<b>说话</b>：你问，它答。</p>
+    <p>「智能体」多了两样东西：<b>一双手</b>（能真的去操作），<b>一双眼睛</b>（做完看一眼对不对）。</p>
+    <p style="margin-bottom:0">所以它不止告诉你怎么做，还会<b>真的去做</b>。</p>
+  </div>
+
+  <p><b>对比一下：</b></p>
+  <div class="vs">
+    <div class="card">
+      <span class="tag no">只会说话</span>
+      <p style="margin:0">「您想订去北京的机票？可以这样操作：打开 App，选择出发地……」</p>
+      <p style="margin:8px 0 0" class="small">→ 说了半天，机票还没订。</p>
+    </div>
+    <div class="card g" style="border-left:6px solid var(--green);background:var(--green2)">
+      <span class="tag yes">会动手</span>
+      <p style="margin:0">「好的，我查到 3 个航班：8:10、11:30、15:45。您要哪个？」</p>
+      <p style="margin:8px 0 0" class="small">→ 你选一个，它就<b>帮你订好了</b>。</p>
+    </div>
+  </div>
+
+  <div class="card warm">
+    <p style="margin-top:0"><b>它还能做这些：</b></p>
+    <p style="margin:0">· 把手机里 3000 张照片按时间整理好<br>
+    · 帮你去网上查信息、比较价格<br>
+    · 帮你填一张表、写一封邮件<br>
+    · 盯着一个网页，有变化就告诉你</p>
+  </div>
+
+  <div class="card hi">
+    <p style="margin:0"><b>但请记住：</b>它做事之前会<b>先问你</b>（比如「确定要订这张票吗？」）。
+    这是给你的保险 —— 大事、花钱的事，<b>一定要你自己点「同意」</b>。</p>
+  </div>
+</section>
+
+<!-- ============ 规矩 ============ -->
+<section id="rules">
+  <h2><span class="num">✓</span>三条规矩</h2>
+  <p class="sub">贴在冰箱上，用之前看一眼。</p>
+  <div class="rules">
+    <div class="rule"><b>1</b><div><b>重要的事，先核对。</b>它给的数据、算的数、开的药，都要自己再看一眼。</div></div>
+    <div class="rule"><b>2</b><div><b>密码、银行卡号，一个字都不要给它。</b>你不需要告诉它这些。</div></div>
+    <div class="rule"><b>3</b><div><b>花钱、签字、删东西 —— 你自己点同意。</b>它问你，就是在保护你。</div></div>
+  </div>
+</section>
+
+<!-- ============ 练习 ============ -->
+<section id="try">
+  <h2><span class="num">▷</span>现在就试</h2>
+  <p class="sub">打开手机里的 AI（豆包、Kimi、文心、通义都行 —— 随便选一个），照着说。</p>
+
+  <div class="do">
+    <b>练习一 · 让它写东西</b>
+    <span>把下面这句复制过去（或者自己说）：</span>
+    <div class="quote">「我是退休老师，70 岁。帮我写一段给 8 岁孙子的生日祝福，他在学钢琴。三句话以内，口语一点。」</div>
+  </div>
+
+  <div class="do">
+    <b>练习二 · 让它出主意</b>
+    <span>家里有什么就说什么：</span>
+    <div class="quote">「我有鸡蛋、西红柿、葱。两个人吃，半小时做完，一荤一素一汤，少盐。给个菜谱，一步一步来。」</div>
+  </div>
+
+  <div class="do">
+    <b>练习三 · 让它解释</b>
+    <span>看到不懂的就问：</span>
+    <div class="quote">「这句话是什么意思？用大白话讲，再举个例子。」</div>
+  </div>
+
+  <div class="card hi">
+    <p style="margin:0"><b>一句话记住：</b>你把它当人一样说清楚，它就好用；说得含糊，它就只能猜。<br>
+    多用几次，你就熟了。</p>
+  </div>
+</section>
+
+<footer>
+  <div>
+    <b>这份说明想要解决的事：</b>让完全不懂 AI 的人，也能上手用。<br>
+    不用懂原理，不用记英文；记住「说清楚」这三个字就够了。<br><br>
+    术语对照：大语言模型（LLM）· 提示词（Prompt）· 智能体（Agent）
+  </div>
+</footer>
+
+</main>
+</body>
+</html>
